@@ -1,0 +1,1278 @@
+/* +------------------------------------------------------------------+ */
+/* Box 1: Global Reset and Base Styles */
+/* Purpose: Resets default margins/padding and sets base font family for consistent styling */
+/* +------------------------------------------------------------------+ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Gellix", sans-serif;
+}
+
+body,
+html {
+  height: 100%;
+  width: 100%;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 2: Main Layout Container */
+/* Purpose: Defines the primary flex container for the three-column application layout */
+/* +------------------------------------------------------------------+ */
+.parent-tab {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  padding: 5px;
+  gap: 5px;
+  background-color: #f0f0f0;
+  box-sizing: border-box;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 3: Main Content Area Styling */
+/* Purpose: Styles the central chart and pair selection area with appropriate proportions */
+/* +------------------------------------------------------------------+ */
+.main-tab,
+.entry-tab,
+.system-tab {
+  border-radius: 0px;
+}
+
+.main-tab {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: #f0f0f0;
+  overflow: hidden;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 4: System Panel Styling */
+/* Purpose: Styles the left sidebar system controls with fixed width and white background */
+/* +------------------------------------------------------------------+ */
+.system-tab {
+  width: 15%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background-color: #fff;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 5: Entry Panel Styling */
+/* Purpose: Styles the right trading panel with centered alignment and white background */
+/* +------------------------------------------------------------------+ */
+.entry-tab {
+  width: 15%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 6: Header Section Styling */
+/* Purpose: Styles the brand header with spacing and icon positioning */
+/* +------------------------------------------------------------------+ */
+.header-tab {
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 88px;
+  background-color: #fff;
+}
+
+.header-brand {
+  display: flex;
+  line-height: 1.4;
+  gap: 5px;
+}
+
+.brand-text {
+  font: 24px;
+  color: #111;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 7: Header Icons Styling */
+/* Purpose: Styles header navigation and brand icons with hover effects */
+/* +------------------------------------------------------------------+ */
+.view-all-icon,
+.brand-icon {
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+  color: white;
+  transition: color 0.2s ease;
+}
+
+.invert-scale {
+  color: white;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 8: Pair Selection Container */
+/* Purpose: Styles the trading pair list with horizontal scrolling and spacing */
+/* +------------------------------------------------------------------+ */
+.pair-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  height: 3%;
+}
+
+.pair-container {
+  display: flex;
+  background-color: #fff;
+  border-radius: 0px;
+  justify-content: center;
+  padding: 5px;
+  align-items: flex-start;
+  height: auto;
+  width: 200px;
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 9: Pair Text Styling */
+/* Purpose: Styles trading pair names and descriptions with hierarchy */
+/* +------------------------------------------------------------------+ */
+.pair-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pair {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.pair-text {
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+.pair-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 9: Active Pair Highlighting */
+/* Purpose: Styles the currently selected trading pair with visual feedback */
+/* +------------------------------------------------------------------+ */
+.pair-container.active-pair {
+  background-color: #eee;
+  border: 1px solid #fff;
+  transition: all 0.3s ease;
+}
+
+.pair-container.active-pair .pair {
+  color: #333;
+  font-weight: 500;
+}
+
+.pair-container:hover {
+  background-color: #f5f5f5;
+  transition: background-color 0.2s ease;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 10: Chart Container and Iframe Styling */
+/* Purpose: Manages chart iframe display with active/inactive states */
+/* +------------------------------------------------------------------+ */
+.chart-tab {
+  height: 72%;
+}
+
+.iframe-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+
+.iframe-container iframe {
+  display: none;
+}
+
+.iframe-container iframe.active-frame {
+  display: block;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  display: none;
+  border-radius: 0px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 11: Footer Timeframe Container */
+/* Purpose: Styles the timeframe selection footer with horizontal layout */
+/* +------------------------------------------------------------------+ */
+.footer-tab {
+  height: 15%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  gap: 16px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 12: Timeframe Option Cards */
+/* Purpose: Styles individual timeframe selection cards with active states */
+/* +------------------------------------------------------------------+ */
+.footer-tab-option {
+  width: 320px;
+  height: 144px;
+  background-color: #fff;
+  border-radius: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  font-weight: 400;
+  font-size: 14px;
+  color: #000;
+  cursor: pointer;
+}
+
+.footer-tab-option.active-tab {
+  background-color: #f9f9f9;
+  color: black;
+  font-weight: 400;
+  border: none;
+  transition: color 0.8s ease;
+}
+
+.footer-tab-option.active-tab .footer-tab-right svg {
+  color: black;
+  fill: currentColor;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 13: Timeframe Text Content */
+/* Purpose: Styles timeframe titles and subtitles within option cards */
+/* +------------------------------------------------------------------+ */
+.footer-tab-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.footer-tab-title {
+  font-size: 20px;
+}
+
+.footer-tab-subtitle {
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 14: Timeframe Icons */
+/* Purpose: Styles timeframe indicator icons with color transitions */
+/* +------------------------------------------------------------------+ */
+.footer-tab-right {
+  display: flex;
+}
+
+.footer-tab-icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+  transition: color 0.2s ease;
+}
+
+.signal-icon.active {
+  color: limegreen;
+}
+
+.wave-icon.active {
+  color: dodgerblue;
+}
+
+.footer-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 15: Entry Container Layout */
+/* Purpose: Structures the main entry panel with full height utilization */
+/* +------------------------------------------------------------------+ */
+.entry-container {
+  display: flex;
+  flex-direction: column;
+  height: 95%;
+  width: 90%;
+  border-radius: 0px;
+  box-sizing: border-box;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 16: Title Section Styling */
+/* Purpose: Styles the main title area with icon positioning */
+/* +------------------------------------------------------------------+ */
+.title-main {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  border-radius: 10px;
+}
+
+.title-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: #000;
+}
+
+.title-icon {
+  height: 24px;
+  width: 24px;
+  object-fit: contain;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 17: Trade Indicator Bar */
+/* Purpose: Styles the progress indicator bar with smooth transitions */
+/* +------------------------------------------------------------------+ */
+.trade-indicator-display {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.trade-indicator {
+  width: 100%;
+  height: 4px;
+  border-radius: 8px;
+  background-color: #1f2a3c;
+  transition: background-color 0.3s ease;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 18: Steps Counter Display */
+/* Purpose: Styles the large steps progress indicator with custom typography */
+/* +------------------------------------------------------------------+ */
+.steps-count {
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.steps-count-text {
+  font-size: 180px;
+  font-weight: 600;
+  color: #000;
+  line-height: 1;
+  transform: translate(-2%, -12%);
+  letter-spacing: -0.9rem;
+  opacity: 0.6;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 19: Balance Display Panel */
+/* Purpose: Styles the account balance section with icon alignment */
+/* +------------------------------------------------------------------+ */
+.balance-tab {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 15px;
+  border-radius: 10px;
+}
+
+.balance-tab-icon {
+  height: 15px;
+  width: 15px;
+  object-fit: contain;
+}
+
+.balance {
+  font-size: 12px;
+  font-weight: 400;
+  color: #000;
+  margin-right: 5px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 20: Level Status Panel */
+/* Purpose: Styles the trading level display with dark background */
+/* +------------------------------------------------------------------+ */
+.level-tab {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding: 15px;
+  justify-content: space-between;
+  border-radius: 2px;
+  background-color: #444;
+}
+
+.level-tab-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.level-tab-icon {
+  height: 24px;
+  width: 24px;
+  color: white;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.level-numbers {
+  display: flex;
+  gap: 2px;
+}
+
+.level-numbers span {
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.level-numbers span:hover {
+  background-color: #333;
+}
+
+.hidden {
+  display: none;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 21: Order Information Panel */
+/* Purpose: Styles the market order display with dark theme */
+/* +------------------------------------------------------------------+ */
+.order-tab {
+  height: 144px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 44px;
+  padding: 15px;
+  border-radius: 2px;
+  background-color: #444;
+  margin: 12px 0;
+}
+
+.order-tab-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-type {
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+  opacity: 0.5;
+}
+
+.order-price {
+  font-size: 20px;
+  font-weight: 500;
+  color: #eee;
+}
+
+.order-tab-icon {
+  height: 24px;
+  width: 24px;
+  color: white;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.order-options {
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+}
+
+.order-options span {
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 500;
+  opacity: 0.5;
+  transition: background-color 0.2s ease;
+}
+
+.order-options span:hover {
+  background-color: #333;
+}
+
+.hidden {
+  display: none;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box: Order Price Input Styling */
+/* Purpose: Styles the editable input field for Limit and Stop order prices */
+/* +------------------------------------------------------------------+ */
+input.order-price-input {
+  width: 120px;
+  font-family: "Gellix", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0.3;
+  color: #fff;
+  background-color: #444;
+  border-radius: 4px; /* Rounded corners for modern look */
+  outline: none;
+  border: none;
+  transition: border-color 0.2s ease; /* Smooth border transition */
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 22: Button Container Layout */
+/* Purpose: Structures the trade execution button area */
+/* +------------------------------------------------------------------+ */
+.button-tab {
+  height: 200px;
+  padding: 0;
+  border-radius: 0px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 22: Default Button Styling */
+/* Purpose: The first default button that shows up on the first visit
+/* +------------------------------------------------------------------+ */
+
+.default-button {
+  height: 100%;
+  width: 100%;
+  border: none;
+  background-color: #222;
+  border-radius: 0px;
+  font-family: "Gellix", sans-serif;
+  text-align: right;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+}
+
+.default-button:hover {
+  background-color: #444;
+  transition: background-color 0.3s ease;
+}
+
+.default-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.default-subtext,
+.default-amount {
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.default-order-price {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.25;
+  color: #fff;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 23: Buy Button Styling */
+/* Purpose: Styles the buy action button with green color scheme and hover effects */
+/* +------------------------------------------------------------------+ */
+.buy-button {
+  height: 100%;
+  width: 100%;
+  border: none;
+  background-color: #056054;
+  border-radius: 0px;
+  font-family: "Gellix", sans-serif;
+  text-align: right;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+}
+
+.buy-button:hover {
+  background-color: #067d69;
+  transition: background-color 0.3s ease;
+}
+
+.buy-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.buy-subtext,
+.buy-amount {
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.buy-order-price {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.25;
+  color: #fff;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 24: Sell Button Styling */
+/* Purpose: Styles the sell action button with red color scheme and hover effects */
+/* +------------------------------------------------------------------+ */
+.sell-button {
+  height: 100%;
+  width: 100%;
+  border: none;
+  background-color: #993036;
+  border-radius: 0px;
+  font-family: "Gellix", sans-serif;
+  text-align: right;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+}
+
+.sell-button:hover {
+  background-color: #d06060;
+  transition: background-color 0.3s ease;
+}
+
+.sell-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.sell-amount {
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.sell-order-price {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.25;
+  color: #fff;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 25: Button Disabled States */
+/* Purpose: Handles disabled button appearance and behavior */
+/* +------------------------------------------------------------------+ */
+.buy-button:disabled,
+.sell-button:disabled {
+  background-color: #000;
+  cursor: pointer;
+}
+
+button[hidden] {
+  display: none !important;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 26: Content Button Styling */
+/* Purpose: Styles the content action button with dark theme */
+/* +------------------------------------------------------------------+ */
+
+.content-button {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: #000;
+  border-radius: 0px;
+  color: #fff;
+  font-family: "Gellix", sans-serif;
+  text-align: right;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+}
+
+.content-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.content-details {
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.content-stats {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.25;
+  color: #fff;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 27: Terminal Information Container */
+/* Purpose: Styles the trade terminal display area with row grouping */
+/* +------------------------------------------------------------------+ */
+.terminal-tab {
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 15px;
+  border-radius: 10px;
+  gap: 12px;
+  opacity: 0.8;
+}
+
+.terminal-row-group {
+  display: flex;
+  justify-content: space-between;
+}
+
+.terminal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-single {
+  justify-content: flex-start;
+}
+
+.terminal-icon {
+  height: 15px;
+  width: 15px;
+  object-fit: contain;
+}
+
+.terminal-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: #000;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 28: Trade Status Indicator */
+/* Purpose: Styles the trade status display with directional icons */
+/* +------------------------------------------------------------------+ */
+.terminal-indicator {
+  height: 111px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 2px;
+  background-color: #000;
+  text-align: center;
+}
+
+.terminal-indicator-left {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.terminal-indicator-right {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.indicator-icon {
+  height: 20px;
+  width: 20px;
+  color: green;
+  transition: color 0.2s;
+}
+
+.indicator-text {
+  font-size: 10px;
+  font-weight: 400;
+  color: #fff;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 29: System Panel - Updated Layout */
+/* Purpose: Enhanced system panel styling with centered alignment */
+/* +------------------------------------------------------------------+ */
+.system-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 15%;
+  height: 100%;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 30: System Container Structure */
+/* Purpose: Defines the inner structure of the system controls panel */
+/* +------------------------------------------------------------------+ */
+.system-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 95%;
+  border-radius: 0px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 31: System Icon Header */
+/* Purpose: Styles the top icon section of the system panel */
+/* +------------------------------------------------------------------+ */
+.system-icon-tab {
+  height: 5%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.system-tab-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.system-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 32: Market Direction Section */
+/* Purpose: Styles the market direction selection with buy/sell options */
+/* +------------------------------------------------------------------+ */
+.system-direction {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 24px;
+  height: 180px;
+}
+
+.system-direction-label {
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 33: Buy Direction Panel */
+/* Purpose: Styles the bullish direction selection panel */
+/* +------------------------------------------------------------------+ */
+.system-direction-long {
+  background-color: #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-radius: 0px;
+}
+
+.direction-long-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 34: Sell Direction Panel */
+/* Purpose: Styles the bearish direction selection panel */
+/* +------------------------------------------------------------------+ */
+.system-direction-short {
+  background-color: #d8d8d8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-radius: 0px;
+}
+
+.direction-sell-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 35: Direction Text Styling */
+/* Purpose: Styles direction titles and technical indicator subtitles */
+/* +------------------------------------------------------------------+ */
+.direction-text-title {
+  font-weight: 400;
+  color: #333;
+  font-size: 15px;
+}
+
+.direction-text-subtitle {
+  color: #555;
+  font-size: 10px;
+}
+
+.direction-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 36: Strategy Selection Section */
+/* Purpose: Styles the trading strategy selection container */
+/* +------------------------------------------------------------------+ */
+.system-strategy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 24px;
+  height: 175px;
+}
+
+.system-strategy-label {
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 37: Momentum Selection Panel */
+/* Purpose: Styles the momentum strategy selection area */
+/* +------------------------------------------------------------------+ */
+.system-select-momentum {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-radius: 0px;
+  background-color: #f0f0f0;
+}
+
+.system-momentum-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 38: Entry Selection Panel */
+/* Purpose: Styles the entry strategy selection area */
+/* +------------------------------------------------------------------+ */
+.system-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  /* margin-bottom: 300px; */
+  height: 175px;
+}
+
+.system-select-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background-color: #f0f0f0;
+  border-radius: 0px;
+}
+
+.system-entry-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 39: Strategy Text Styling */
+/* Purpose: Styles strategy titles and technical indicator lists */
+/* +------------------------------------------------------------------+ */
+.momentum-text-title,
+.entry-text-title {
+  font-weight: 400;
+  color: #333;
+  font-size: 15px;
+}
+
+.momentum-text-subtitle,
+.entry-text-subtitle {
+  color: #555;
+  font-size: 10px;
+}
+
+.momentum-icon,
+.entry-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 40: Notes Section Container */
+/* Purpose: Styles the notes and results section layout */
+/* +------------------------------------------------------------------+ */
+.system-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 41: Notes Main Container */
+/* Purpose: Styles the notes tab with background and spacing */
+/* +------------------------------------------------------------------+ */
+.select-notes-tab {
+  background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 42: Notes Label Styling */
+/* Purpose: Styles the notes section title with opacity */
+/* +------------------------------------------------------------------+ */
+.note-label {
+  font-weight: 400;
+  font-size: 10px;
+  color: #333;
+  opacity: 0.5;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 43: Trade Result Display */
+/* Purpose: Styles the profit/loss result section with layout */
+/* +------------------------------------------------------------------+ */
+.note-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.note-result-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 44: Result Text Content */
+/* Purpose: Styles result profit/loss and trade ID text */
+/* +------------------------------------------------------------------+ */
+.note-result-pnl {
+  font-size: 15px;
+  font-weight: 400;
+  color: #222;
+}
+
+.note-result-id {
+  font-size: 10px;
+  color: #555;
+}
+
+.note-result-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 45: Note Taking Interface */
+/* Purpose: Styles the textarea input areas for notes */
+/* +------------------------------------------------------------------+ */
+.note-pad {
+  background-color: #fff;
+  /* border: 1px solid #ccc; */
+  padding: 10px;
+}
+
+.note-pad-input {
+  width: 100%;
+  height: 44px;
+  border: none;
+  resize: none;
+  font-size: 15px;
+  color: #333;
+  background-color: transparent;
+  outline: none;
+  font-family: "Gellix", sans-serif;
+  opacity: 0.5;
+}
+
+.note-pad-placeholder {
+  color: #999;
+  font-size: 24px;
+  font-family: "Gellix", sans-serif;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 46: Notes Action Buttons */
+/* Purpose: Styles the submit and skip buttons for notes */
+/* +------------------------------------------------------------------+ */
+.note-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-submit-btn {
+  height: 80px;
+  padding: 8px 16px;
+  border: none;
+  background-color: #111;
+  border-radius: 2px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 10px;
+  font-family: "Gellix", sans-serif;
+}
+
+.note-submit-btn:hover {
+  background-color: #333;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 48: System Selection Active States */
+/* Purpose: Provides visual feedback for selected system components */
+/* +------------------------------------------------------------------+ */
+.system-direction-long.active-selection,
+.system-direction-short.active-selection,
+.system-select-momentum.active-selection,
+.system-select-entry.active-selection {
+  background-color: #f5f5f5 !important;
+  border: 0.5px solid #555;
+  transition: all 0.3s ease;
+}
+
+.system-direction-long.active-selection .direction-text-title,
+.system-direction-short.active-selection .direction-text-title,
+.system-select-momentum.active-selection .momentum-text-title,
+.system-select-entry.active-selection .entry-text-title {
+  color: #555;
+  font-weight: 500;
+}
+
+.system-direction-long:hover,
+.system-direction-short:hover,
+.system-select-momentum:hover,
+.system-select-entry:hover {
+  background-color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 54: Iframe Container Clipping */
+/* Purpose: Hides the Deriv header by clipping and shifting the iframe */
+/* +------------------------------------------------------------------+ */
+.iframe-container {
+  overflow: hidden;
+  position: relative;
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 55: Iframe Positioning and Scaling */
+/* Purpose: Shifts iframe up to hide header and applies scaling */
+/* +------------------------------------------------------------------+ */
+
+.iframe-container iframe {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.6);
+  transform-origin: center top;
+  width: calc(100% / 0.6);
+  height: calc((100% + 40px) / 0.6);
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 55: Iframe Positioning and Scaling */
+/* Purpose: Shifts iframe up to hide header and applies scaling */
+/* +------------------------------------------------------------------+ */
+
+.terminal-indicator.success {
+  background-color: #089981; /* Adjust hex code if needed, e.g., #00ff00 */
+}
+
+.terminal-indicator.error {
+  background-color: #993036; /* Adjust hex code if needed, e.g., #ff0000 */
+}
+
+/* +------------------------------------------------------------------+ */
+/* Box 18: Steps Counter Display */
+/* Purpose: Styles the large steps progress indicator with custom typography */
+/* +------------------------------------------------------------------+ */
+.countdown {
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-left: 20px;
+}
+
+.countdown-text {
+  font-size: 140px;
+  font-weight: 600;
+  color: #000;
+  line-height: 1;
+  transform: translate(-2%, -12%);
+  letter-spacing: -0.9rem;
+  opacity: 0.6;
+}
+
+.countdown-time {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.8;
+  color: #000;
+  margin-right: 5px;
+}

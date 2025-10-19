@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- +------------------------------------------------------------------+ -->
+  <!-- Box 1: Document Type and HTML Structure -->
+  <!-- Purpose: Defines the basic HTML5 document structure and language -->
+  <!-- +------------------------------------------------------------------+ -->
+  <head>
+    <!-- +------------------------------------------------------------------+ -->
+    <!-- Box 2: Meta Information and Character Encoding -->
+    <!-- Purpose: Sets up character encoding, viewport settings, and page title -->
+    <!-- +------------------------------------------------------------------+ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trade Platform</title>
+
+    <!-- +------------------------------------------------------------------+ -->
+    <!-- Box 3: External Stylesheets and Fonts -->
+    <!-- Purpose: Links Google Fonts and custom CSS stylesheet for styling -->
+    <!-- +------------------------------------------------------------------+ -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gellix&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- +------------------------------------------------------------------+ -->
+    <!-- Box 4: Main Container Wrapper -->
+    <!-- Purpose: Creates the primary parent container for the entire application layout -->
+    <!-- +------------------------------------------------------------------+ -->
+    <div class="parent-tab">
+      <!-- +------------------------------------------------------------------+ -->
+      <!-- Box 5: System Tab Panel -->
+      <!-- Purpose: Contains system controls, market direction, strategy selection, and notes functionality -->
+      <!-- +------------------------------------------------------------------+ -->
+      <div class="system-tab">
+        <div class="system-container">
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 6: System Icon Tab -->
+          <!-- Purpose: Displays top-level system icons for navigation and controls -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="system-icon-tab">
+            <div class="system-tab-icons">
+              <img
+                src="https://i.postimg.cc/W3mRNYML/image-4-5.png"
+                class="system-icon"
+              />
+              <img
+                src="https://i.postimg.cc/kMkj1v8W/image-7-1.png"
+                class="system-icon"
+              />
+            </div>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 7: Market Direction Selection -->
+          <!-- Purpose: Provides market direction options with buy/sell indicators and technical analysis criteria -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="system-direction">
+            <div class="system-direction-label">Market Direction</div>
+
+            <div class="system-direction-long">
+              <div class="direction-long-text">
+                <div class="direction-text-title">Buy Direction</div>
+                <div class="direction-text-subtitle">HH, HL, EMA, FVG</div>
+              </div>
+              <img
+                src="https://i.postimg.cc/26bBtJBY/image-7-2.png"
+                class="direction-icon"
+              />
+            </div>
+
+            <div class="system-direction-short">
+              <div class="direction-sell-text">
+                <div class="direction-text-title">Sell Direction</div>
+                <div class="direction-text-subtitle">LL, LH, EMA, FVG</div>
+              </div>
+              <img
+                src="https://i.postimg.cc/vTVsV7xb/image-7-3.png"
+                class="direction-icon"
+              />
+            </div>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 8: Trading Strategy Selection -->
+          <!-- Purpose: Contains momentum and entry strategy selection components -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="system-strategy">
+            <div class="system-strategy-label">System</div>
+            <div class="system-select-momentum">
+              <div class="system-momentum-text">
+                <div class="momentum-text-title">Structure</div>
+                <div class="momentum-text-subtitle">VOL, STRENGHT, FVG</div>
+              </div>
+              <img
+                src="https://i.postimg.cc/26bBtJBY/image-7-2.png"
+                class="momentum-icon"
+              />
+            </div>
+            <div class="system-select-entry">
+              <div class="system-entry-text">
+                <div class="entry-text-title">Momentum</div>
+                <div class="entry-text-subtitle">OB, FVG, S/R, S&D</div>
+              </div>
+              <img
+                src="https://i.postimg.cc/26bBtJBY/image-7-2.png"
+                class="entry-icon"
+              />
+            </div>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 8: Trading Strategy Selection -->
+          <!-- Purpose: Contains momentum and entry strategy selection components -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="system-entry">
+            <div class="system-strategy-label">Entry</div>
+            <div class="system-select-entry">
+              <div class="system-entry-text">
+                <div class="entry-text-title">Entry</div>
+                <div class="entry-text-subtitle">OB, FVG, S/R, S&D</div>
+              </div>
+              <img
+                src="https://i.postimg.cc/26bBtJBY/image-7-2.png"
+                class="entry-icon"
+              />
+            </div>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 20: Trading Steps Progress -->
+          <!-- Purpose: Shows current step progress in the trading workflow -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="countdown">
+            <span class="countdown-text">v10</span>
+            <span class="countdown-time"
+              >Region /UTC, Time /Hr:01, Min:00, Sec:00</span
+            >
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 9: Notes and Results Section -->
+          <!-- Purpose: Provides trade result display, note-taking functionality, and submission controls -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="system-notes">
+            <div class="note-label">Journal</div>
+            <div class="select-notes-tab">
+              <!-- +------------------------------------------------------------------+ -->
+              <!-- Box 10: Trade Result Display -->
+              <!-- Purpose: Shows profit/loss results and trade identification information -->
+              <!-- +------------------------------------------------------------------+ -->
+              <div class="note-result">
+                <div class="note-result-content">
+                  <div class="note-result-pnl">Profit</div>
+                  <div class="note-result-id">#ID456352627</div>
+                </div>
+                <img
+                  src="https://i.postimg.cc/50fCFzMS/image-18.png"
+                  class="note-result-icon"
+                />
+              </div>
+
+              <!-- +------------------------------------------------------------------+ -->
+              <!-- Box 11: Note Taking Interface -->
+              <!-- Purpose: Provides text areas for documenting trade analysis and learning points -->
+              <!-- +------------------------------------------------------------------+ -->
+              <!-- <div class="note-pad">
+                <textarea
+                  class="note-pad-input"
+                  placeholder="What did you notice or learn about this trade?"
+                ></textarea>
+              </div> -->
+
+              <!-- +------------------------------------------------------------------+ -->
+              <!-- Box 12: Notes Action Buttons -->
+              <!-- Purpose: Contains submit and skip functionality for note processing -->
+              <!-- +------------------------------------------------------------------+ -->
+              <div class="note-btn">
+                <button class="note-submit-btn">Trade Details Saved</button>
+                <!-- <button class="note-skip-btn">Skip</button> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- +------------------------------------------------------------------+ -->
+      <!-- Box 13: Main Content Area -->
+      <!-- Purpose: Contains the primary trading interface with header, pairs, charts, and timeframe controls -->
+      <!-- +------------------------------------------------------------------+ -->
+      <div class="main-tab">
+        <!-- +------------------------------------------------------------------+ -->
+        <!-- Box 14: Header Section -->
+        <!-- Purpose: Displays brand identity and view controls for the main interface -->
+        <!-- +------------------------------------------------------------------+ -->
+        <div class="header-tab">
+          <div class="header-brand">
+            <img
+              src="https://i.ibb.co/jvBdrGM6/image.png"
+              alt="home"
+              class="brand-icon"
+            />
+            <div class="brand-text">Candlesticks</div>
+          </div>
+
+          <img
+            src="https://i.ibb.co/JFyxyVCw/image.png"
+            alt="flip"
+            class="view-all-icon"
+          />
+        </div>
+
+        <!-- +------------------------------------------------------------------+ -->
+        <!-- Box 15: Trading Pair Selection -->
+        <!-- Purpose: Lists available cryptocurrency trading pairs with icons and names -->
+        <!-- +------------------------------------------------------------------+ -->
+        <div class="pair-tab">
+          <div class="pair-container">
+            <img
+              src="https://i.postimg.cc/TPP6sFC1/image-6-2.png"
+              alt="Candlestick Icon"
+              class="pair-icon"
+            />
+            <div class="pair-cell">
+              <div class="pair">v25</div>
+              <div class="pair-text">VOTALITY 25</div>
+            </div>
+          </div>
+
+          <div class="pair-container">
+            <img
+              src="https://i.postimg.cc/TPP6sFC1/image-6-2.png"
+              alt="Candlestick Icon"
+              class="pair-icon"
+            />
+            <div class="pair-cell">
+              <div class="pair">V10</div>
+              <div class="pair-text">VOTALITY 10</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Updated iframe-container in chart-tab -->
+        <!-- +------------------------------------------------------------------+ -->
+        <!-- Box 16: Chart Display Area -->
+        <!-- Purpose: Contains multiple iframe elements for displaying trading charts, -->
+        <!-- +------------------------------------------------------------------+ -->
+        <div class="chart-tab">
+          <div class="iframe-container">
+            <!-- v25 iframes -->
+            <iframe id="iframe-v25-1" frameborder="0"></iframe>
+            <iframe id="iframe-v25-2" frameborder="0"></iframe>
+            <iframe id="iframe-v25-3" frameborder="0"></iframe>
+            <iframe id="iframe-v25-4" frameborder="0"></iframe>
+            <iframe
+              id="iframe-v25-5"
+              class="active-frame"
+              frameborder="0"
+            ></iframe>
+
+            <!-- V10 iframes -->
+            <iframe id="iframe-V10-1" frameborder="0"></iframe>
+            <iframe id="iframe-V10-2" frameborder="0"></iframe>
+            <iframe id="iframe-V10-3" frameborder="0"></iframe>
+            <iframe id="iframe-V10-4" frameborder="0"></iframe>
+            <iframe id="iframe-V10-5" frameborder="0"></iframe>
+          </div>
+        </div>
+
+        <!-- +------------------------------------------------------------------+ -->
+        <!-- Box 17: Timeframe Selection Footer -->
+        <!-- Purpose: Provides timeframe controls for different analysis periods -->
+        <!-- +------------------------------------------------------------------+ -->
+        <div class="footer-tab">
+          <div class="footer-tab-option active-tab tab" data-tab="1">
+            <div class="footer-tab-left">
+              <div class="footer-tab-title">24Hr</div>
+              <div class="footer-tab-subtitle">Bias Timeframe</div>
+            </div>
+            <div class="footer-tab-right">
+              <img
+                src="https://i.postimg.cc/SRpSYXTq/image-11-3.png"
+                alt="footer icon"
+                class="footer-tab-icon signal-icon"
+              />
+            </div>
+          </div>
+
+          <div class="footer-tab-option tab" data-tab="2">
+            <div class="footer-tab-left">
+              <div class="footer-tab-title">4Hr</div>
+              <div class="footer-tab-subtitle">Higher Timeframe</div>
+            </div>
+            <div class="footer-tab-right">
+              <img
+                src="https://i.postimg.cc/SRpSYXTq/image-11-3.png"
+                alt="footer icon"
+                class="footer-tab-icon signal-icon"
+              />
+            </div>
+          </div>
+
+          <div class="footer-tab-option tab" data-tab="3">
+            <div class="footer-tab-left">
+              <div class="footer-tab-title">1Hr</div>
+              <div class="footer-tab-subtitle">Medium Timeframe</div>
+            </div>
+            <div class="footer-tab-right">
+              <img
+                src="https://i.postimg.cc/SRpSYXTq/image-11-3.png"
+                alt="footer icon"
+                class="footer-tab-icon signal-icon"
+              />
+            </div>
+          </div>
+
+          <div class="footer-tab-option tab" data-tab="4">
+            <div class="footer-tab-left">
+              <div class="footer-tab-title">15Min</div>
+              <div class="footer-tab-subtitle">Momentum Timeframe</div>
+            </div>
+            <div class="footer-tab-right">
+              <img
+                src="https://i.postimg.cc/SRpSYXTq/image-11-3.png"
+                alt="footer icon"
+                class="footer-tab-icon signal-icon"
+              />
+            </div>
+          </div>
+
+          <div class="footer-tab-option tab" data-tab="5">
+            <div class="footer-tab-left">
+              <div class="footer-tab-title">5Min</div>
+              <div class="footer-tab-subtitle">Entry Timeframe</div>
+            </div>
+            <div class="footer-tab-right">
+              <img
+                src="https://i.postimg.cc/SRpSYXTq/image-11-3.png"
+                alt="footer icon"
+                class="footer-tab-icon signal-icon"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- +------------------------------------------------------------------+ -->
+      <!-- Box 18: Entry and Trade Panel -->
+      <!-- Purpose: Contains trade execution controls, balance display, and terminal information -->
+      <!-- +------------------------------------------------------------------+ -->
+      <div class="entry-tab">
+        <div class="entry-container">
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 19: Main Title and Crypto Indicator -->
+          <!-- Purpose: Displays the primary title and trade indicator status -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="title-main">
+            <span class="title-text"></span>
+            <img
+              src="https://i.ibb.co/sv6LxZX3/image.png"
+              alt="details icon"
+              class="title-icon"
+            />
+          </div>
+
+          <div class="trade-indicator-display">
+            <div class="trade-indicator"></div>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 20: Trading Steps Progress -->
+          <!-- Purpose: Shows current step progress in the trading workflow -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="steps-count">
+            <span class="steps-count-text">w|L</span>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 21: Account Balance Display -->
+          <!-- Purpose: Shows current account balance and wallet information -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="balance-tab">
+            <img
+              src="https://i.ibb.co/0jcTFwdb/image.png"
+              alt="balance icon"
+              class="balance-tab-icon"
+            />
+            <span class="balance">Balance: $440,980.01</span>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 22: Trading Level Status -->
+          <!-- Purpose: Displays current trading level and allows level switching -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="level-tab">
+            <!-- Left side: Current level and number selector -->
+            <div class="level-tab-left">
+              <span class="level-tab-text">Step One</span>
+
+              <!-- Hidden level numbers that appear on icon click -->
+              <div class="level-numbers hidden">
+                <span data-level="1">1</span>
+                <span data-level="2">2</span>
+                <span data-level="3">3</span>
+                <span data-level="4">4</span>
+                <span data-level="5">5</span>
+                <span data-level="6">6</span>
+                <span data-level="7">7</span>
+                <span data-level="8">8</span>
+                <span data-level="9">9</span>
+                <span data-level="10">0</span>
+              </div>
+            </div>
+
+            <!-- Right side: Toggle icon -->
+            <div class="level-tab-right">
+              <img
+                src="https://i.postimg.cc/BbH7JjDh/image-5-2.png"
+                alt="level tab icon"
+                class="level-tab-icon"
+              />
+            </div>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 23: Market Order Information -->
+          <!-- Purpose: Shows current market order details and pricing -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="order-tab">
+            <div class="order-tab-left">
+              <div class="order-tab-text">
+                <span class="order-type">Market Order</span>
+                <span class="order-price">Market Price</span>
+              </div>
+              <!-- Dropdown for order options -->
+              <div class="order-options hidden">
+                <span data-order="Limit">Limit</span>
+                <span data-order="Stop">Stop</span>
+              </div>
+            </div>
+            <div class="order-tab-right">
+              <img
+                src="https://i.postimg.cc/xTYDWHSN/image-15-1.png"
+                alt="order tab icon"
+                class="order-tab-icon"
+              />
+            </div>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 24: Trade Execution Buttons -->
+          <!-- Purpose: Contains buy, sell, default, and content action buttons for trade execution -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="button-tab">
+            <!-- Default Button -->
+            <button class="default-button" id="defaultButon" disabled>
+              <span class="default-label"
+                ><span class="default-order-type">Instant</span>
+                <span class="default-order-direction">Buy/Sell?</span></span
+              >
+              <span class="default-amount">0.000</span>
+              <span class="default-order-price">Default Price</span>
+            </button>
+            <!-- Buy Button -->
+            <button class="buy-button" id="buyButton" hidden disabled>
+              <span class="buy-label"
+                ><span class="buy-order-type">Instant</span>
+                <span class="buy-order-direction">Buy</span></span
+              >
+              <span class="buy-amount">0.000</span>
+              <span class="buy-order-price">Market Price</span>
+            </button>
+            <!-- Sell Button -->
+            <button class="sell-button" id="sellButton" hidden disabled>
+              <span class="sell-label"
+                ><span class="sell-order-type">Instant</span>
+                <span class="sell-order-direction">Sell</span></span
+              >
+              <span class="sell-amount">0.000</span>
+              <span class="sell-order-price">Market Price</span>
+            </button>
+            <!-- Content Button -->
+            <button class="content-button" id="contentButton" hidden disabled>
+              <span class="content-label">Medium</span>
+              <span class="content-details">143870</span>
+              <span class="content-stats">Buyers Control</span>
+            </button>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 25: Trade Terminal Information -->
+          <!-- Purpose: Displays detailed trade execution information and status -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="terminal-tab">
+            <div class="terminal-row-group">
+              <div class="terminal-row">
+                <img
+                  src="https://i.ibb.co/0jcTFwdb/image.png"
+                  alt="icon"
+                  class="terminal-icon"
+                />
+                <span class="terminal-text">
+                  <span class="tradeid">Trade ID:</span>
+                  <span class="tradeidtext"> 4175272914</span>
+                </span>
+              </div>
+              <div class="terminal-row">
+                <img
+                  src="https://i.ibb.co/0jcTFwdb/image.png"
+                  alt="icon"
+                  class="terminal-icon"
+                />
+                <span class="terminal-text">
+                  <span class="volume">Volume:</span>
+                  <span class="volumetext">0.002</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="terminal-row terminal-single">
+              <img
+                src="https://i.ibb.co/0jcTFwdb/image.png"
+                alt="icon"
+                class="terminal-icon"
+              />
+              <span class="terminal-text">
+                <span class="positioncores">Ey,Tp&Sl:</span>
+                <span class="positioncorestext">
+                  117599.11, 117859.11, 117399.11</span
+                ></span
+              >
+            </div>
+
+            <div class="terminal-row-group">
+              <div class="terminal-row">
+                <img
+                  src="https://i.ibb.co/0jcTFwdb/image.png"
+                  alt="icon"
+                  class="terminal-icon"
+                />
+                <span class="terminal-text">
+                  <span class="orderstatus">Order:</span>
+                  <span class="orderstatustext">Buy Successful</span>
+                </span>
+              </div>
+              <div class="terminal-row">
+                <img
+                  src="https://i.ibb.co/0jcTFwdb/image.png"
+                  alt="icon"
+                  class="terminal-icon"
+                />
+                <span class="terminal-text">
+                  <span class="tradepair">Trade Pair:</span>
+                  <span class="tradepairtext">v10</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- +------------------------------------------------------------------+ -->
+          <!-- Box 26: Trade Status Indicator -->
+          <!-- Purpose: Shows current trade status with visual indicators and messaging -->
+          <!-- +------------------------------------------------------------------+ -->
+          <div class="terminal-indicator">
+            <div class="terminal-indicator-left">
+              <img
+                src="https://i.ibb.co/Ps7TjJJT/image-3-2.png"
+                alt="indicator-icon"
+                class="indicator-icon connection-health-icon"
+              />
+              <img
+                src="https://i.ibb.co/dwfLwrYn/image-4-1.png"
+                alt="indicator-icon"
+                class="indicator-icon position-count-icon"
+              />
+            </div>
+
+            <div class="terminal-indicator-right">
+              <span class="indicator-text">Trade Ongoing: Wait For Result</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- +------------------------------------------------------------------+ -->
+    <!-- Box 27: JavaScript Integration -->
+    <!-- Purpose: Links the external JavaScript file for interactive functionality -->
+    <!-- +------------------------------------------------------------------+ -->
+    <script type="module" src="001-engine.js"></script>
+    <script src="002-script.js"></script>
+    <script src="003-system.js"></script>
+    <script src="004-chart.js"></script>
+    <script src="005-function.js"></script>
+    <script src="006-tradedetails.js"></script>
+    <script src="007-tradeplan.js"></script>
+    <script src="008-traderequest.js"></script>
+    <script src="009-alert.js"></script>
+    <script src="010-solution.js"></script>
+  </body>
+</html>
